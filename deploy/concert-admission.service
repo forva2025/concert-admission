@@ -1,0 +1,27 @@
+[Unit]
+Description=Concert admission operator gateway
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=180
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=concert-admission
+Group=concert-admission
+WorkingDirectory=/opt/concert-admission
+EnvironmentFile=/etc/concert-admission/runtime.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node core/start.js
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

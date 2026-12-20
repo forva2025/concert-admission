@@ -1,0 +1,1 @@
+export const accent="#a12c50",description="Hold seats, simulate checkout and validate entry at the gate.",metrics=[{"name":"Reservations","path":"seating.holds"},{"name":"Passes","path":"admission.passes"},{"name":"Refunds","path":"checkout.refunds"}]
